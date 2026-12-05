@@ -1,0 +1,98 @@
+/* ==========================================================================
+   UNTITLED — Transitions & Animations
+   ========================================================================== */
+
+@keyframes wipeIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.brand-char {
+  display: inline-block;
+  animation: wipeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brand-char:nth-child(1) { animation-delay: 0.05s; }
+.brand-char:nth-child(2) { animation-delay: 0.12s; }
+.brand-char:nth-child(3) { animation-delay: 0.19s; }
+.brand-char:nth-child(4) { animation-delay: 0.26s; }
+.brand-char:nth-child(5) { animation-delay: 0.33s; }
+.brand-char:nth-child(6) { animation-delay: 0.40s; }
+.brand-char:nth-child(7) { animation-delay: 0.47s; }
+.brand-char:nth-child(8) { animation-delay: 0.54s; }
+.brand-char:nth-child(9) { animation-delay: 0.61s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.reveal-on-load {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-on-load:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.reveal-on-load:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.reveal-on-load:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.pulse-ring {
+  animation: subtlePulse 2.6s ease-in-out infinite;
+}
+
+.modal-backdrop:not([hidden]) .modal-panel {
+  animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
