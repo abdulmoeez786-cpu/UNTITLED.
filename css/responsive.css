@@ -1,10 +1,4 @@
-/* ==========================================================================
-   UNTITLED — Responsive Behavior
-   Load AFTER style.css so these rules override the desktop defaults.
-   ========================================================================== */
-
-/* Tablet (<= 1024px) */
-@media (max-width: 1024px) {
+﻿@media (max-width: 1024px) {
   .app-main {
     padding-left: var(--space-md);
     padding-right: var(--space-md);
@@ -15,7 +9,6 @@
   }
 }
 
-/* Mobile (<= 768px) */
 @media (max-width: 768px) {
   .app-main {
     padding-top: var(--space-2xl);
@@ -46,7 +39,6 @@
   }
 }
 
-/* Small mobile (<= 480px) */
 @media (max-width: 480px) {
   .header-inner {
     padding: var(--space-sm) var(--space-md);

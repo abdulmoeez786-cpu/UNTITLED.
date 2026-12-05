@@ -1,11 +1,4 @@
-/**
- * organizer.js
- *
- * Core file-scanning, categorization, duplicate-filename resolution,
- * and virtual folder organization engine for UNTITLED.
- */
-
-(function () {
+﻿(function () {
   'use strict';
 
   const CATEGORIES = ['Documents', 'Images', 'Videos', 'Audio', 'Archives', 'Others'];
@@ -34,9 +27,7 @@
 
   let lastResult = null;
 
-  /**
-   * Determine category from extension first, then MIME type fallback.
-   */
+  
   function detectCategory(extension, mimeType) {
     const ext = (extension || '').toLowerCase();
     if (ext) {
@@ -66,10 +57,7 @@
     return 'Others';
   }
 
-  /**
-   * Generate a unique filename within a destination folder.
-   * Example: report.pdf -> report (1).pdf -> report (2).pdf
-   */
+  
   function resolveUniqueName(originalName, usedNamesSet) {
     if (!usedNamesSet.has(originalName)) {
       usedNamesSet.add(originalName);
@@ -92,14 +80,7 @@
     return candidate;
   }
 
-  /**
-   * Organize an array of uploaded file metadata objects into a virtual folder structure.
-   * Processes in chunks to avoid blocking the UI on large collections.
-   *
-   * @param {Array} uploadedFiles - Array from UNTITLED_UPLOAD.getFiles()
-   * @param {Function} [onProgress] - Optional callback receiving progress state
-   * @returns {Promise<Object>} Organized result data model
-   */
+  
   function organizeFiles(uploadedFiles, onProgress) {
     return new Promise(function (resolve) {
       const files = Array.isArray(uploadedFiles) ? uploadedFiles : [];

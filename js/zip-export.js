@@ -1,11 +1,4 @@
-/**
- * zip-export.js
- *
- * Handles packaging the organized folder structure into UNTITLED_ORGANIZED.zip
- * using JSZip, as well as optional direct folder export via the File System Access API.
- */
-
-(function () {
+﻿(function () {
   'use strict';
 
   const ZIP_FILENAME = 'UNTITLED_ORGANIZED.zip';
@@ -14,9 +7,7 @@
     return typeof window.showDirectoryPicker === 'function';
   }
 
-  /**
-   * Trigger a browser download for a generated Blob.
-   */
+  
   function triggerBlobDownload(blob, filename) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -31,13 +22,7 @@
     }, 1000);
   }
 
-  /**
-   * Export organized files as UNTITLED_ORGANIZED.zip.
-   *
-   * @param {Object} organizedResult - Result object from UNTITLED_ORGANIZER
-   * @param {Function} [onProgress] - Callback receiving { percentage, statusText }
-   * @returns {Promise<void>}
-   */
+  
   function exportAsZip(organizedResult, onProgress) {
     return new Promise(function (resolve, reject) {
       if (typeof window.JSZip !== 'function') {
@@ -107,10 +92,7 @@
     });
   }
 
-  /**
-   * Optional: Save organized folder structure directly to a user-selected directory
-   * using the File System Access API.
-   */
+  
   async function exportToFolder(organizedResult, onProgress) {
     if (!isFolderExportSupported()) {
       throw new Error('Direct folder export is not supported in this browser.');

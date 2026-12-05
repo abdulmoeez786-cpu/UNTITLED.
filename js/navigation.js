@@ -1,23 +1,11 @@
-/**
- * navigation.js
- *
- * Controls contextual bottom dock visibility and Home navigation
- * across the single-panel stages of UNTITLED.
- */
-
-(function () {
+﻿(function () {
   'use strict';
 
   let dockEl;
   let dockHomeBtn;
   let dockResultsBtn;
 
-  /**
-   * Update dock visibility based on current stage:
-   * - 'home': dock hidden
-   * - 'middle' (receiving / files / organizing): dock visible with Home only
-   * - 'results': dock visible with Home + Results
-   */
+  
   function setStage(stage) {
     if (!dockEl) return;
 

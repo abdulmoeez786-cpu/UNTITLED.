@@ -1,11 +1,4 @@
-/**
- * upload.js
- *
- * Handles file and folder selection, drag-and-drop interactions,
- * metadata collection, duplicate detection, and file list management for UNTITLED.
- */
-
-(function () {
+﻿(function () {
   'use strict';
 
   const selectedFiles = [];
@@ -25,9 +18,7 @@
   let organizeBtn;
   let dragCounter = 0;
 
-  /**
-   * Format byte count into Bytes, KB, MB, or GB.
-   */
+  
   function formatFileSize(bytes) {
     if (!Number.isFinite(bytes) || bytes < 0) return '0 Bytes';
     if (bytes === 0) return '0 Bytes';
@@ -45,9 +36,7 @@
     return value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2) + ' ' + units[unitIndex];
   }
 
-  /**
-   * Extract lowercase extension without dot, or empty string if none.
-   */
+  
   function getExtension(fileName) {
     if (!fileName || typeof fileName !== 'string') return '';
     const lastDot = fileName.lastIndexOf('.');
@@ -55,18 +44,13 @@
     return fileName.slice(lastDot + 1).toLowerCase();
   }
 
-  /**
-   * Build a unique key to prevent duplicate selection of the same file
-   * while allowing identical filenames in different folders.
-   */
+  
   function buildFileKey(file, relativePath) {
     const pathKey = relativePath || file.name;
     return pathKey + '|' + file.size + '|' + file.lastModified;
   }
 
-  /**
-   * Show an error or informational message in the upload feedback banner.
-   */
+  
   function showFeedback(message, type) {
     if (!feedbackEl) return;
     feedbackEl.textContent = message;
@@ -82,9 +66,7 @@
     feedbackEl.classList.remove('is-error', 'is-info');
   }
 
-  /**
-   * Add an array of { file, relativePath } entries to state.
-   */
+  
   function addFileEntries(entries) {
     if (!entries || entries.length === 0) {
       showFeedback('No valid files were selected.', 'error');
@@ -151,9 +133,7 @@
     renderFileList();
   }
 
-  /**
-   * Remove a single file by its key.
-   */
+  
   function removeFileByKey(key) {
     const index = selectedFiles.findIndex(function (item) {
       return item.key === key;
@@ -167,9 +147,7 @@
     }
   }
 
-  /**
-   * Clear all selected files and reset to empty state.
-   */
+  
   function clearFiles() {
     selectedFiles.length = 0;
     fileKeys.clear();
@@ -179,9 +157,7 @@
     renderFileList();
   }
 
-  /**
-   * Render the selected files list and summary.
-   */
+  
   function renderFileList() {
     if (!panelEl || !listEl || !summaryCountEl || !summarySizeEl || !organizeBtn) return;
 
@@ -295,15 +271,13 @@
     listEl.appendChild(fragment);
   }
 
-  /**
-   * Recursively read a dropped FileSystemEntry (file or directory).
-   */
+  
   function readEntryRecursive(entry) {
     return new Promise(function (resolve) {
       if (entry.isFile) {
         entry.file(
           function (file) {
-            const relPath = entry.fullPath ? entry.fullPath.replace(/^\//, '') : file.name;
+            const relPath = entry.fullPath ? entry.fullPath.replace(/^\
             resolve([{ file: file, relativePath: relPath }]);
           },
           function () {
@@ -339,9 +313,7 @@
     });
   }
 
-  /**
-   * Handle dropped items from DataTransfer.
-   */
+  
   function handleDrop(event) {
     event.preventDefault();
     event.stopPropagation();
@@ -392,7 +364,7 @@
 
     if (!dropzone || !fileInput) return;
 
-    // Browse Files
+    
     if (browseFilesBtn) {
       browseFilesBtn.addEventListener('click', function () {
         fileInput.click();
@@ -409,7 +381,7 @@
       fileInput.value = '';
     });
 
-    // Browse Folders
+    
     if (browseFolderBtn && folderInput) {
       browseFolderBtn.addEventListener('click', function () {
         folderInput.click();
@@ -426,7 +398,7 @@
       });
     }
 
-    // Drag and Drop
+    
     dropzone.addEventListener('dragenter', function (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -450,7 +422,7 @@
 
     dropzone.addEventListener('drop', handleDrop);
 
-    // Clear All
+    
     if (clearBtn) {
       clearBtn.addEventListener('click', clearFiles);
     }

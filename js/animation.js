@@ -1,11 +1,4 @@
-/**
- * animation.js
- *
- * Manages the robotic-arms organizing video (assets/videos/animation.mp4),
- * playback lifecycle events, fallback states, and progress UI updates for UNTITLED.
- */
-
-(function () {
+﻿(function () {
   'use strict';
 
   let videoEl;
@@ -52,7 +45,7 @@
 
     if (!videoEl) return;
 
-    // Ensure no autoplay on initial load
+    
     videoEl.autoplay = false;
     videoEl.pause();
 
@@ -78,9 +71,7 @@
     });
   }
 
-  /**
-   * Show the progress UI and reset counters to 0%.
-   */
+  
   function startProgressUI(totalFiles) {
     if (progressPanelEl) progressPanelEl.hidden = false;
     if (progressSubheadingEl) progressSubheadingEl.textContent = 'Sorting everything into its place.';
@@ -93,9 +84,7 @@
     });
   }
 
-  /**
-   * Update progress UI from real organizer.js callbacks.
-   */
+  
   function updateProgress(progress) {
     if (!progress) return;
     const pct = Math.min(100, Math.max(0, progress.percentage || 0));
@@ -112,10 +101,7 @@
     }
   }
 
-  /**
-   * Play animation.mp4 once from the beginning.
-   * Resolves when playback ends, or resolves immediately if video fails/is unavailable.
-   */
+  
   function playSequence() {
     return new Promise(function (resolve) {
       if (!videoEl || hasVideoError) {
@@ -136,7 +122,7 @@
       try {
         videoEl.currentTime = 0;
       } catch (e) {
-        // Ignore seek errors if metadata not yet loaded
+        
       }
 
       let settled = false;

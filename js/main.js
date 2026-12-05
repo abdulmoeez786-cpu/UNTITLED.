@@ -1,16 +1,8 @@
-/**
- * main.js
- *
- * Application entry point for UNTITLED.
- * Responsible for initializing UI modules once the DOM is ready,
- * running the "Organize Files" flow, and wiring the export buttons.
- */
-
-(function () {
+﻿(function () {
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Initialize each module once the page is ready
+    
     if (window.UNTITLED_NAV && typeof window.UNTITLED_NAV.init === 'function') {
       window.UNTITLED_NAV.init();
     }
@@ -23,7 +15,7 @@
       window.UNTITLED_ANIMATION.init();
     }
 
-    // 2. Organize Files button
+    
     const organizeBtn = document.getElementById('organize-files-btn');
     let isOrganizing = false;
 
@@ -57,14 +49,14 @@
 
         let organizationDone = false;
 
-        // Play the video; if it ends before sorting finishes, show a waiting message
+        
         const videoPromise = window.UNTITLED_ANIMATION.playSequence().then(function () {
           if (!organizationDone) {
             window.UNTITLED_ANIMATION.showWaitingForProcessing();
           }
         });
 
-        // Sort the files in the background, reporting progress
+        
         const organizePromise = window.UNTITLED_ORGANIZER
           .organizeFiles(files, function (progress) {
             window.UNTITLED_ANIMATION.updateProgress(progress);
@@ -74,7 +66,7 @@
             return result;
           });
 
-        // Show results only when BOTH the video and the sorting are finished
+        
         Promise.all([videoPromise, organizePromise])
           .then(function (values) {
             const result = values[1];
@@ -99,7 +91,7 @@
       });
     }
 
-    // 3. Export buttons (written ONCE, at the DOMContentLoaded level)
+    
     const downloadZipBtn = document.getElementById('download-zip-btn');
     const exportFolderBtn = document.getElementById('export-folder-btn');
     const exportStatusPanel = document.getElementById('export-status-panel');

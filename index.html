@@ -4,18 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UNTITLED</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: Unbounded & Inter -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Stylesheets -->
+  
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Scripts -->
+  
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/upload.js" defer></script>
@@ -26,10 +27,10 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Ambient Background Lighting -->
+  
   <div class="ambient-glow" aria-hidden="true"></div>
 
-  <!-- A. Header / Brand Area -->
+  
   <header class="app-header">
     <div class="header-inner">
       <a href="#home" class="brand-logo" aria-label="UNTITLED Home">
@@ -40,7 +41,7 @@
 
   <main class="app-main">
     <div class="hero-grid reveal-on-load" id="home">
-      <!-- Left Column: Welcome Section -->
+      
       <section class="welcome-section">
         <span class="section-eyebrow">SMART FILE ORGANIZATION</span>
         <h1 class="welcome-title">
@@ -52,7 +53,7 @@
         </p>
       </section>
 
-      <!-- Right Column: File Upload Panel -->
+      
       <section id="organize" class="upload-section" aria-label="File upload">
       <div class="upload-panel" id="upload-dropzone" tabindex="0" role="region" aria-label="Drop your files or folders here">
         <div class="upload-icon-wrap" aria-hidden="true">
@@ -85,7 +86,7 @@
     </section>
     </div>
 
-    <!-- Step 2: Receiving Files Loader -->
+    
     <section id="receiving-stage" class="receiving-section reveal-on-load" aria-label="Receiving files" hidden>
       <div class="receiving-panel">
         <div class="receiving-spinner" aria-hidden="true"></div>
@@ -94,10 +95,10 @@
       </div>
     </section>
 
-    <!-- Upload Feedback / Error Banner -->
+    
     <div class="upload-feedback" id="upload-feedback" role="status" aria-live="polite" hidden></div>
 
-    <!-- Step 3: Selected Files / Organize Consent Panel -->
+    
     <section id="selected-files-panel" class="selected-files-panel reveal-on-load" hidden>
       <div class="selected-files-header">
         <div class="selected-summary">
@@ -124,7 +125,7 @@
       <ul class="selected-files-list" id="selected-files-list" aria-label="Selected files"></ul>
     </section>
 
-    <!-- Step 4: Organizing Animation Area -->
+    
     <section id="organizing-stage" class="organizing-section reveal-on-load" aria-label="Organizing animation" hidden>
       <div class="section-header-row">
         <span class="section-eyebrow">ORGANIZATION IN PROGRESS</span>
@@ -174,7 +175,7 @@
       </div>
     </section>
 
-    <!-- Step 5: Organized Results Area -->
+    
     <section id="results" class="results-section reveal-on-load" aria-label="Organized results" hidden>
       <div class="results-header">
         <div>
@@ -198,7 +199,7 @@
         </div>
       </div>
 
-      <!-- Export Progress & Status -->
+      
       <div class="export-status-panel" id="export-status-panel" hidden>
         <div class="export-status-header">
           <span class="export-status-text" id="export-status-text">Preparing ZIP archive...</span>
@@ -209,7 +210,7 @@
         </div>
       </div>
 
-      <!-- Summary Metrics Placeholders -->
+      
       <div class="metrics-grid">
         <div class="metric-card">
           <span class="metric-label">Total Files</span>
@@ -225,7 +226,7 @@
         </div>
       </div>
 
-      <!-- Category Previews -->
+      
       <div class="categories-grid">
         <div class="category-card">
           <div class="category-icon" aria-hidden="true">
@@ -300,7 +301,7 @@
         </div>
       </div>
 
-      <!-- Folder-Tree Preview Empty State -->
+      
       <div class="tree-preview-panel">
         <div class="tree-preview-header">
           <span class="tree-preview-title">Folder Structure Preview</span>
@@ -313,7 +314,7 @@
     </section>
   </main>
 
-  <!-- F. Floating Bottom Navigation Dock -->
+  
   <nav class="floating-dock" id="floating-dock" aria-label="Primary navigation" hidden>
     <button type="button" class="dock-item active" id="dock-home-btn" data-nav="home">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

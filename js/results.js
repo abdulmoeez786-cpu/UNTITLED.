@@ -1,11 +1,4 @@
-/**
- * results.js
- *
- * Manages the presentation of organized file trees, category counts,
- * and summary metrics after organization completes.
- */
-
-(function () {
+﻿(function () {
   'use strict';
 
   function formatSize(bytes) {
@@ -21,9 +14,7 @@
     return value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2) + ' ' + units[idx];
   }
 
-  /**
-   * Render organized results into the existing #results section.
-   */
+  
   function renderResults(result) {
     if (!result || !result.summary) return;
 
@@ -39,13 +30,13 @@
       metricValues[2].textContent = String(activeCategoriesCount);
     }
 
-    // Update metric labels to reflect Total Size on the second card
+    
     const metricLabels = document.querySelectorAll('#results .metric-label');
     if (metricLabels.length >= 2) {
       metricLabels[1].textContent = 'Total Size';
     }
 
-    // Update category cards
+    
     const categoryCards = document.querySelectorAll('#results .category-card');
     categoryCards.forEach(function (card) {
       const nameEl = card.querySelector('.category-name');
@@ -63,7 +54,7 @@
       }
     });
 
-    // Update folder-tree preview
+    
     const badgeEl = document.querySelector('#results .tree-preview-badge');
     const emptyStateEl = document.querySelector('#results .tree-empty-state');
     const panelEl = document.querySelector('#results .tree-preview-panel');
@@ -122,7 +113,7 @@
 
     panelEl.appendChild(treeContainer);
 
-    // Enable export buttons when organized files exist
+    
     const downloadBtn = document.getElementById('download-zip-btn');
     if (downloadBtn) {
       downloadBtn.disabled = false;
