@@ -36,19 +36,6 @@
       <a href="#home" class="brand-logo" id="brand-home-link" aria-label="UNTITLED Home">
         <span class="brand-char">U</span><span class="brand-char">N</span><span class="brand-char">T</span><span class="brand-char">I</span><span class="brand-char">T</span><span class="brand-char">L</span><span class="brand-char">E</span><span class="brand-char">D</span><span class="brand-char brand-dot">.</span>
       </a>
-
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#home" class="nav-link active" data-nav="home">Home</a>
-        <a href="#organize" class="nav-link" data-nav="upload">Upload</a>
-        <a href="#results" class="nav-link" data-nav="results" id="nav-results-link" hidden>Results</a>
-        <button type="button" class="nav-cta" id="nav-reset-btn">Start Fresh</button>
-      </nav>
     </div>
   </header>
 
@@ -328,7 +315,7 @@
   </main>
 
   
-  <nav class="floating-dock" id="floating-dock" aria-label="Primary navigation" hidden>
+  <nav class="floating-dock" id="floating-dock" aria-label="Primary navigation">
     <button type="button" class="dock-item active" id="dock-home-btn" data-nav="home">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -337,12 +324,29 @@
       <span>Home</span>
     </button>
 
+    <button type="button" class="dock-item" id="dock-upload-btn" data-nav="upload">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <span>Upload</span>
+    </button>
+
     <a href="#results" class="dock-item" id="dock-results-btn" data-nav="results" hidden>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
       </svg>
       <span>Results</span>
     </a>
+
+    <button type="button" class="dock-item dock-item-cta" id="dock-reset-btn" data-nav="reset">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="1 4 1 10 7 10"></polyline>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+      </svg>
+      <span>Start Fresh</span>
+    </button>
   </nav>
 </body>
 </html>
