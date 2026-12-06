@@ -95,6 +95,36 @@
       </div>
     </section>
 
+    <section class="feedback-section" id="feedback" aria-label="Feedback">
+      <div class="feedback-grid">
+        <div class="feedback-copy">
+          <h2 class="feedback-title">WE NEED YOUR <span class="feedback-accent">FEEDBACK</span></h2>
+          <p class="feedback-subtitle">
+            Have an idea, bug report, or feature request? Share your thoughts to help shape UNTITLED.
+          </p>
+        </div>
+
+        <form class="feedback-form" onsubmit="return false;" aria-label="Feedback form">
+          <div class="feedback-field">
+            <label for="feedback-name" class="feedback-label">Name</label>
+            <input type="text" id="feedback-name" class="feedback-input" placeholder="Your name">
+          </div>
+
+          <div class="feedback-field">
+            <label for="feedback-email" class="feedback-label">Email</label>
+            <input type="email" id="feedback-email" class="feedback-input" placeholder="you@example.com">
+          </div>
+
+          <div class="feedback-field">
+            <label for="feedback-message" class="feedback-label">Message</label>
+            <textarea id="feedback-message" class="feedback-input feedback-textarea" rows="4" placeholder="Tell us what you think..."></textarea>
+          </div>
+
+          <button type="button" class="feedback-submit">Send Feedback</button>
+        </form>
+      </div>
+    </section>
+
     
     <div class="upload-feedback" id="upload-feedback" role="status" aria-live="polite" hidden></div>
 
