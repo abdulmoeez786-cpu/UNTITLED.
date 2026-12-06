@@ -33,9 +33,22 @@
   
   <header class="app-header">
     <div class="header-inner">
-      <a href="#home" class="brand-logo" aria-label="UNTITLED Home">
+      <a href="#home" class="brand-logo" id="brand-home-link" aria-label="UNTITLED Home">
         <span class="brand-char">U</span><span class="brand-char">N</span><span class="brand-char">T</span><span class="brand-char">I</span><span class="brand-char">T</span><span class="brand-char">L</span><span class="brand-char">E</span><span class="brand-char">D</span><span class="brand-char brand-dot">.</span>
       </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#organize" class="nav-link" data-nav="upload">Upload</a>
+        <a href="#results" class="nav-link" data-nav="results" id="nav-results-link" hidden>Results</a>
+        <button type="button" class="nav-cta" id="nav-reset-btn">Start Fresh</button>
+      </nav>
     </div>
   </header>
 

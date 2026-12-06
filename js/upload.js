@@ -277,7 +277,7 @@
       if (entry.isFile) {
         entry.file(
           function (file) {
-            const relPath = entry.fullPath ? entry.fullPath.replace(/^\
+            const relPath = entry.fullPath ? entry.fullPath.replace(/^\//, '') : file.name;
             resolve([{ file: file, relativePath: relPath }]);
           },
           function () {
