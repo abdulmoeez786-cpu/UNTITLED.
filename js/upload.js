@@ -164,9 +164,11 @@
     const count = selectedFiles.length;
     const heroGrid = document.getElementById('home');
     const receivingStage = document.getElementById('receiving-stage');
+    const feedbackSection = document.getElementById('feedback');
 
     if (count === 0) {
       if (heroGrid) heroGrid.hidden = false;
+      if (feedbackSection) feedbackSection.hidden = false;
       if (receivingStage) receivingStage.hidden = true;
       panelEl.hidden = true;
       listEl.innerHTML = '';
@@ -179,6 +181,7 @@
     }
 
     if (heroGrid) heroGrid.hidden = true;
+    if (feedbackSection) feedbackSection.hidden = true;
     if (receivingStage) receivingStage.hidden = false;
     panelEl.hidden = true;
     if (window.UNTITLED_NAV) window.UNTITLED_NAV.setStage('middle');

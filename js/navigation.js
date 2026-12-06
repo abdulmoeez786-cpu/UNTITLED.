@@ -34,6 +34,7 @@
 
   function goHome() {
     const heroGrid = document.getElementById('home');
+    const feedbackSection = document.getElementById('feedback');
     const receivingStage = document.getElementById('receiving-stage');
     const selectedPanel = document.getElementById('selected-files-panel');
     const organizingStage = document.getElementById('organizing-stage');
@@ -47,6 +48,7 @@
       heroGrid.hidden = false;
       heroGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    if (feedbackSection) feedbackSection.hidden = false;
 
     if (window.UNTITLED_UPLOAD && typeof window.UNTITLED_UPLOAD.clearFiles === 'function') {
       window.UNTITLED_UPLOAD.clearFiles();
